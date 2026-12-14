@@ -1627,3 +1627,19 @@ KeyboardInterrupt
 2026-11-02 10:03:50 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
 2026-11-02 10:03:53 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
 2026-11-02 10:03:53 | INFO     | ijeery | [DB] Connexion établie.
+2026-11-04 18:53:56 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
+2026-11-04 18:54:03 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-11-04 18:54:11 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-11-04 18:54:11 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-11-04 18:54:15 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
+2026-11-04 18:54:16 | INFO     | ijeery | [DB] Connexion établie.
+2026-11-04 19:00:21 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
+2026-11-04 19:00:27 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-11-04 19:00:27 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-11-04 19:00:29 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
+2026-11-04 19:00:30 | INFO     | ijeery | [DB] Connexion établie.
+2026-12-14 08:47:39 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
+2026-12-14 08:47:45 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-12-14 08:47:46 | INFO     | ijeery | Fichier config.json lu (encodage utf-8)
+2026-12-14 08:47:50 | INFO     | ijeery | === iJeery démarré | frozen=False | exe=D:\Projets 2026\ijeeryApp_v5.0\.venv-build\Scripts\python.exe | cwd=D:\Projets 2026\ijeeryApp_v5.0 | log=d:\Projets 2026\ijeeryApp_v5.0\ijeery_app.log ===
+2026-12-14 08:47:50 | INFO     | ijeery | [DB] Connexion établie.

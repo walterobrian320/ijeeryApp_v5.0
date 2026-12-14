@@ -1,13 +1,9 @@
 {
-    "user_id": 23,
-    "username": "brian",
+    "user_id": 2,
+    "username": "rodibrian",
     "fonction_id": 1,
     "fonction_name": "Administration",
     "menus": [
-        [
-            "Ajout Banque",
-            "PageBanqueNv"
-        ],
         [
             "Article Liste",
             "page_listeArticle"
@@ -17,24 +13,12 @@
             "PageAutorisation"
         ],
         [
-            "Autorisation Admin",
-            "PageCodeAutorisation"
-        ],
-        [
             "Avance 15e",
             "PageAVQ"
         ],
         [
             "Avance Spéciale",
             "FenetreAvanceSpec"
-        ],
-        [
-            "Banque",
-            "PageBanque"
-        ],
-        [
-            "Base Liste",
-            "PageBaseListe"
         ],
         [
             "BLOC: BASE DE DONNÉES",
@@ -50,10 +34,6 @@
         ],
         [
             "BLOC: LOGISTIQUE",
-            ""
-        ],
-        [
-            "BLOC: PARAMÈTRES MODULES",
             ""
         ],
         [
@@ -91,18 +71,6 @@
         [
             "Client",
             "PageClient"
-        ],
-        [
-            "Configuration Liste mouvements",
-            ""
-        ],
-        [
-            "Configuration Mouvement Stock",
-            ""
-        ],
-        [
-            "Configuration Prix Article",
-            ""
         ],
         [
             "Etat de Salaire",
@@ -185,30 +153,6 @@
             ""
         ],
         [
-            "Paramètres Bon de Livraison",
-            ""
-        ],
-        [
-            "Paramètres Commande Fournisseur",
-            ""
-        ],
-        [
-            "Paramètres Liste mouvements",
-            ""
-        ],
-        [
-            "Paramètres Mouvement Stock",
-            ""
-        ],
-        [
-            "Paramètres Prix Article",
-            ""
-        ],
-        [
-            "Paramètres Stock Article",
-            ""
-        ],
-        [
             "Parc Vehicule",
             "pages.page_parcVehicule"
         ],
@@ -261,20 +205,16 @@
             "PageTauxHoraire"
         ],
         [
-            "Transfert Banque",
-            "PageTransfertBanque"
-        ],
-        [
-            "Transfert Caisse",
-            "PageTransfertCaisse"
-        ],
-        [
             "Utilisateurs",
             "PageUsers"
         ],
         [
             "Ventes par Dépôt",
             "PageVenteParMsin"
+        ],
+        [
+            "Voyage",
+            ""
         ]
     ]
 }

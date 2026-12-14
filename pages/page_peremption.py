@@ -334,6 +334,7 @@ class PageGestionPeremption(ctk.CTkFrame):
                 "qt_lot_unite": None,
                 "qt_restante_unite": None,
                 "idarticle": idarticle,
+                "idmag": idmag,
                 "has_lot": False,
             })
 

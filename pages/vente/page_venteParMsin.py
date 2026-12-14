@@ -48,6 +48,7 @@ from impression_pdf_utils import build_impression_output_path
 from settings_utils import open_file_if_enabled
 from pages.page_avoir import PageAvoir
 from pages.page_proforma import PageCommandeCli
+from pages.authorization_codes import AUTH_AVOIR, AUTH_REMISE, verify_authorization_code
 from log_utils import AppLogger
 from db import load_db_config
 from stock_service import (
@@ -2771,38 +2772,35 @@ class PageVenteParMsin(ctk.CTkFrame):
     # ──────────────────────────────────────────────────────────────────────────
 
     def verifier_droits_admin(self):
-        """Demande un code d'autorisation pour activer la remise et l'avoir."""
-        self.btn_creer_avoir.configure(state="disabled")
-        self.entry_remise.configure(state="disabled")
-        dlg = PasswordDialog("Autorisation requise", "Code d'autorisation :")
+        """Demande le code spécifique permettant de saisir une remise."""
+        dlg = PasswordDialog("Autorisation remise", "Code d'autorisation remise :")
         if not dlg.result:
             return
         conn = self._get_conn()
-        if not conn: return
+        if not conn:
+            return
         try:
             cur = conn.cursor()
-            cur.execute("SELECT id FROM tb_codeautorisation WHERE code=%s", (dlg.result,))
-            if cur.fetchone():
-                self.btn_creer_avoir.configure(state="normal")
+            if verify_authorization_code(cur, dlg.result, AUTH_REMISE):
                 self.entry_remise.configure(state="normal")
-                MessageDialog("Succès", "Accès accordé aux remises et avoirs.", 'info')
+                MessageDialog("Succès", "Accès accordé à la remise.", 'info')
             else:
-                MessageDialog("Erreur", "Code d'autorisation incorrect.", 'error')
+                MessageDialog("Erreur", "Code remise incorrect.", 'error')
         except Exception as e:
             MessageDialog("Erreur", str(e), 'error')
         finally:
-            if 'cur' in locals(): cur.close()
+            if 'cur' in locals():
+                cur.close()
             self._put_conn(conn)
 
     def verifier_code_autorisation(self, code_saisi: str) -> bool:
-        """Vérifie un code d'autorisation en base (utilisé pour l'ouverture Avoir)."""
+        """Vérifie le code spécifique permettant de créer un avoir."""
         conn = self._get_conn()
-        if not conn: return False
+        if not conn:
+            return False
         try:
             cur = conn.cursor()
-            cur.execute("SELECT 1 FROM tb_codeautorisation WHERE TRIM(code)=%s",
-                        (str(code_saisi).strip(),))
-            return cur.fetchone() is not None
+            return verify_authorization_code(cur, code_saisi, AUTH_AVOIR)
         except Exception as e:
             print(f"Erreur vérification code: {e}"); return False
         finally:

@@ -1459,7 +1459,8 @@ class PageCommandeFrs(ctk.CTkFrame):
                 )
                 q = """SELECT T2.idarticle, T1.codearticle, T2.designation, T1.designationunite, T1.idunite
                        FROM tb_unite T1 INNER JOIN tb_article T2 ON T1.idarticle=T2.idarticle
-                       WHERE T2.deleted=0"""
+                       WHERE COALESCE(T1.deleted, 0)=0
+                         AND T2.deleted=0"""
                 p = []
                 if filtre:
                     q += " AND (LOWER(T1.codearticle) LIKE LOWER(%s) OR LOWER(T2.designation) LIKE LOWER(%s))"

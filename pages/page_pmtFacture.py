@@ -28,6 +28,7 @@ from settings_utils import is_global_print_enabled, open_file_if_enabled
 
 from app_theme import Colors, Fonts
 from log_utils import AppLogger, resolve_connected_user_id
+from pages.authorization_codes import AUTH_CREDIT, verify_authorization_code
 
 # ── ReportLab ────────────────────────────────────────────────────────────────
 from reportlab.pdfgen import canvas
@@ -893,14 +894,7 @@ class PagePmtFacture(ctk.CTkToplevel):
             return False
         try:
             cursor = conn.cursor()
-            query = """
-                SELECT COUNT(*) 
-                FROM tb_codeautorisation 
-                WHERE code = %s AND deleted = 0
-            """
-            cursor.execute(query, (code_saisi,))
-            result = cursor.fetchone()
-            return result[0] > 0 if result else False
+            return verify_authorization_code(cursor, code_saisi, AUTH_CREDIT)
         except Exception as e:
             messagebox.showerror("Erreur", f"Erreur lors de la vérification du code : {e}")
             return False

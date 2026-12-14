@@ -13,6 +13,10 @@
             "PageAutorisation"
         ],
         [
+            "Autorisation Admin",
+            "PageCodeAutorisation"
+        ],
+        [
             "Avance 15e",
             "PageAVQ"
         ],

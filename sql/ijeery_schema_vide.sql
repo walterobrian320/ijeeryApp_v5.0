@@ -1357,9 +1357,13 @@ CREATE TABLE public.tb_codeautorisation (
     code character varying(10),
     iduser integer,
     deleted integer DEFAULT 0,
-    username character varying(50)
+    username character varying(50),
+    type_autorisation character varying(30) NOT NULL
 );
 
+CREATE UNIQUE INDEX uq_tb_codeautorisation_type_actif
+    ON public.tb_codeautorisation (type_autorisation)
+    WHERE deleted = 0;
 
 ALTER TABLE public.tb_codeautorisation OWNER TO postgres;
 

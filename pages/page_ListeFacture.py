@@ -9,6 +9,8 @@ import os
 from resource_utils import get_config_path, get_session_path, safe_file_read
 from impression_pdf_utils import build_impression_output_path
 from log_utils import AppLogger
+from pages.authorization_codes import AUTH_ANNULATION_FACTURE, verify_authorization_code
+from pages.ui_dialogs import PasswordDialog
 
 # ── Thème iJeery ──────────────────────────────────────────────────────────────
 try:
@@ -654,7 +656,39 @@ class _FactureDetailCore:
             traceback.print_exc()
 
     def annuler_facture(self):
-        """Annule la facture uniquement si elle est encore en attente."""
+        """Annule la facture avec le code spécifique après confirmation."""
+        dlg = PasswordDialog(
+            "Autorisation annulation",
+            "Code d'autorisation d'annulation :",
+        )
+        if not dlg.result:
+            return
+
+        try:
+            from pages.db_helper import connect_page_db
+            conn = connect_page_db()
+            cursor = conn.cursor()
+            if not verify_authorization_code(
+                    cursor, dlg.result, AUTH_ANNULATION_FACTURE):
+                messagebox.showerror(
+                    parent=self,
+                    title="Accès refusé",
+                    message="Code d'annulation incorrect.",
+                )
+                return
+        except Exception as e:
+            messagebox.showerror(
+                parent=self,
+                title="Erreur",
+                message=f"Erreur de vérification : {e}",
+            )
+            return
+        finally:
+            if 'cursor' in locals():
+                cursor.close()
+            if 'conn' in locals():
+                conn.close()
+
         if messagebox.askyesno(
                 parent=self, title="Confirmation",
                 message=f"Voulez-vous annuler la facture {self.refvente} ?"):

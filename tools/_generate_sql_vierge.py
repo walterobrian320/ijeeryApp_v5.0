@@ -165,8 +165,11 @@ INSERT INTO tb_configdb (id, dbname, username, password, host, port) VALUES
 INSERT INTO tb_transporteur (idtransporteur, nom, contact, adresse, deleted) VALUES
   (1, 'Transport par défaut', '', '', 0);
 
-INSERT INTO tb_codeautorisation (id, code, iduser, deleted, username) VALUES
-  (1, '1230', 1, 0, 'admin');
+INSERT INTO tb_codeautorisation (id, code, iduser, deleted, username, type_autorisation) VALUES
+  (1, '0000', 1, 0, 'admin', 'AVOIR'),
+  (2, '0000', 1, 0, 'admin', 'CREDIT'),
+  (3, '0000', 1, 0, 'admin', 'REMISE'),
+  (4, '0000', 1, 0, 'admin', 'ANNULATION_FACTURE');
 
 INSERT INTO tb_param_livraison_client (id, idtransporteur_defaut, transporteur_bl_auto) VALUES
   (1, 1, 0);
